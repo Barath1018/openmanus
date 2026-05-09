@@ -12,11 +12,12 @@ from daytona import (
 
 from app.config import config
 from app.utils.logger import logger
-
+from dotenv import load_dotenv
+load_dotenv()
+daytona_settings = config.daytona
 
 # load_dotenv()
-daytona_settings = config.daytona
-logger.info("Initializing Daytona sandbox configuration")
+
 daytona_config = DaytonaConfig(
     api_key=daytona_settings.daytona_api_key,
     server_url=daytona_settings.daytona_server_url,
